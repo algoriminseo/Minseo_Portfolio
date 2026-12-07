@@ -1,7 +1,7 @@
 import Image from "next/image";
 import mobisLogo from "../assets/mobis-logo.png";
 import portrait from "../assets/portrait.jpg";
-import { projects, technologyIcons } from "./projects";
+import { projects, technologyLogos } from "./projects";
 import ScrollEffects from "./scroll-effects";
 import PortfolioIntro from "./portfolio-intro";
 
@@ -15,23 +15,29 @@ export default function Home() {
         <div className="shell header-inner">
           <a className="wordmark" href="#top">Minseo Kim<span aria-hidden="true">.</span></a>
           <nav aria-label="Main navigation">
+            <a href="#about">About Me</a>
             <a href="#work">Work</a>
-            <a href="#about">About</a>
             <a href="https://github.com/algoriminseo">GitHub</a>
           </nav>
         </div>
       </header>
 
       <main id="main">
-        <section className="hero shell" aria-labelledby="hero-title">
+        <section className="hero shell" id="about" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow">MES Administrator</p>
+            <p className="eyebrow">About Me</p>
             <h1 id="hero-title">Minseo <em>Kim</em></h1>
-            <p className="hero-intro">I support battery manufacturing systems at Hyundai MOBIS MNAe in Montgomery, Alabama.</p>
+            <p className="hero-role">MES Administrator at Hyundai MOBIS MNAe</p>
+            <p className="hero-intro">Based in Montgomery, Alabama, I support manufacturing execution systems, troubleshoot production issues, and build tools for battery production teams. I studied computer science at Stony Brook University.</p>
             <a className="pill" href="#work">Explore the work</a>
           </div>
-          <div className="portrait">
-            <Image src={portrait} alt="Portrait of Minseo Kim" loading="eager" fetchPriority="high" />
+          <div className="hero-media">
+            <div className="portrait">
+              <Image src={portrait} alt="Portrait of Minseo Kim" loading="eager" fetchPriority="high" />
+            </div>
+            <div className="mobis-logo">
+              <Image src={mobisLogo} alt="Hyundai MOBIS logo" />
+            </div>
           </div>
         </section>
 
@@ -43,23 +49,34 @@ export default function Home() {
 
           {projects.map((project, index) => (
             <article className="project" id={project.id} key={project.id} aria-labelledby={`${project.id}-title`}>
-              <div className="project-copy" data-reveal>
-                <p className="eyebrow">{project.category}</p>
-                <h3 id={`${project.id}-title`}>{project.title}</h3>
-                <p className="project-description">{project.description}</p>
-                <ul className="stack" aria-label="Technology stack">
-                  {project.stack.map((technology) => {
-                    const icon = technologyIcons[technology];
-                    return (
-                      <li key={technology}>
-                        <svg aria-hidden="true" className="stack-icon" viewBox="0 0 24 24">
-                          <path d={icon.path} fill={`#${icon.hex}`} />
-                        </svg>
-                        {technology}
-                      </li>
-                    );
-                  })}
-                </ul>
+              <div className="project-copy">
+                <div className="project-heading">
+                  <p className="eyebrow">{project.category}</p>
+                  <h3 id={`${project.id}-title`}>{project.title}</h3>
+                </div>
+                <div className="project-reveal">
+                  <div className="project-reveal-clip">
+                    <div className="project-reveal-content">
+                      <div className="project-details">
+                        <p className="project-description">{project.description}</p>
+                        <h4>What I built</h4>
+                        <ul className="project-contributions">
+                          {project.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}
+                        </ul>
+                      </div>
+                      <ul className="stack" aria-label="Technology stack">
+                        {project.stack.map((technology) => (
+                          <li key={technology}>
+                            <span className="stack-logo">
+                              <Image src={technologyLogos[technology]} alt="" width={40} height={40} />
+                            </span>
+                            <span>{technology}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
               </div>
               <figure className="project-figure">
                 <a
@@ -77,22 +94,6 @@ export default function Home() {
               </figure>
             </article>
           ))}
-        </section>
-
-        <section className="about" id="about" aria-labelledby="about-title">
-          <div className="shell about-inner" data-reveal>
-            <div>
-              <p className="eyebrow">About</p>
-              <h2 id="about-title">Hi, I&apos;m Minseo.</h2>
-            </div>
-            <div className="about-copy">
-              <p>I studied computer science at Stony Brook University. At Hyundai MOBIS MNAe, I support manufacturing execution systems, troubleshoot production issues, and build tools for battery production teams.</p>
-              <a className="pill" href="https://github.com/algoriminseo">Find me on GitHub</a>
-            </div>
-            <div className="mobis-logo">
-              <Image src={mobisLogo} alt="Hyundai MOBIS logo" />
-            </div>
-          </div>
         </section>
       </main>
 
