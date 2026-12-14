@@ -69,6 +69,7 @@ function drawBlade(ctx: CanvasRenderingContext2D, x: number, y: number, angle: n
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
+// Each strike has a preparation phase and then traces one segment of the title.
 const attacks = [
   { start: 310, duration: 555, windup: .32, release: .32, guard: .35, from: 1.01, to: -1.28, advance: 9, launchX: 76, launchY: 64, tilt: -2.4, pose: 0 },
   { start: 1020, duration: 575, windup: .31, release: .31, guard: -.55, from: -1.49, to: .92, advance: 17, launchX: 96, launchY: 32, tilt: 2.2, pose: 1 },
@@ -349,6 +350,7 @@ function drawPreparation(
   ctx.globalAlpha = 1;
 }
 
+// Hand coordinates in the three sprite frames keep the blade attached when the pose changes.
 const spriteHands = [[73, 30], [80, 26], [72, 40]];
 
 export function drawIntroFrame(ctx: CanvasRenderingContext2D, elapsed: number, sprite?: HTMLImageElement) {
@@ -374,6 +376,7 @@ export function drawIntroFrame(ctx: CanvasRenderingContext2D, elapsed: number, s
       }
     }
   }
+  // Stop the building lettering at the same edge the crescent has reached.
   drawBuilding(ctx, elapsed, inscriptionEdgeAt(elapsed));
   ctx.fillStyle = "#303859";
   ctx.fillRect(0, 92, 216, 2);

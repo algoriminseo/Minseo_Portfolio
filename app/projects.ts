@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import ngMonitoring from "../assets/projects/mes-ng-monitoring.webp";
+import windowWise from "../assets/projects/windowwise.png";
 import coturial from "../assets/projects/coturial.png";
 import sam from "../assets/projects/sam.png";
 import simulator from "../assets/projects/simulator.png";
@@ -8,6 +9,8 @@ export const technologyLogos = {
   "C# / .NET": "/technology/csharp.svg",
   "Node.js": "/technology/nodejs.svg",
   MySQL: "/technology/mysql.svg",
+  MSSQL: "/technology/mssql.svg",
+  SQLite: "/technology/sqlite.svg",
   React: "/technology/react.svg",
   Java: "/technology/java.svg",
   "Spring Boot": "/technology/spring.svg",
@@ -38,9 +41,25 @@ export const projects: Project[] = [
       "Built a sequential refresh cycle that updates the display over two minutes.",
       "Grouped NG messages by battery line so operators can see where a problem occurred.",
     ],
-    stack: ["C# / .NET"],
+    stack: ["C# / .NET", "MSSQL"],
     image: ngMonitoring,
     imageAlt: "MES NG message monitoring application with separate message tables for battery production lines",
+  },
+  {
+    id: "windowwise",
+    title: "WindowWise",
+    category: "Windows desktop utilities",
+    description: "A C# and WPF desktop utility for clipboard history, audio controls, download organization, and file sharing.",
+    contributions: [
+      "Built Smart Clipboard to monitor Windows clipboard changes, persist and restore history with SQLite, and update existing entries when content is copied again.",
+      "Added search, favorites, categories, and a protection log for potentially sensitive clipboard entries.",
+      "Implemented batch moves, rule-based download sorting, progress reporting, and undo in Download Manager.",
+      "Implemented WebRTC DataChannel and signaling for WindowWise Drop, integrated Auth0, and containerized the signaling server with Docker.",
+      "Added Korean and English UI localization, clipboard tests, and GitHub Actions CI.",
+    ],
+    stack: ["C# / .NET", "SQLite"],
+    image: windowWise,
+    imageAlt: "WindowWise Smart Clipboard with searchable history, category filters, and a Protection Log",
   },
   {
     id: "coturial",

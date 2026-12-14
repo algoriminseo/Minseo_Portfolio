@@ -24,10 +24,12 @@ export default function ScrollEffects() {
         const range = document.documentElement.scrollHeight - viewportHeight;
         const fraction = range > 0 ? scrollTop / range : 0;
 
+        // Measure every row before changing its state because opening a row changes later positions.
         const nextStates = projects.map((project) => {
           const { top, bottom } = project.getBoundingClientRect();
           const current = project.dataset.revealState;
 
+          // Rearm below the viewport with enough clearance to avoid toggling near its edge.
           if (scrollTop <= 0 || top > viewportHeight + 48) return "pending";
           // Keep the expanded height above the viewport so rearming cannot shift the page.
           if (current === "open" && bottom < -32) return "parked";

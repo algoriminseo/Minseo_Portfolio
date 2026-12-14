@@ -29,6 +29,9 @@ export default function Home() {
             <h1 id="hero-title">Minseo <em>Kim</em></h1>
             <p className="hero-role">MES Administrator at Hyundai MOBIS MNAe</p>
             <p className="hero-intro">Based in Montgomery, Alabama, I support manufacturing execution systems, troubleshoot production issues, and build tools for battery production teams. I studied computer science at Stony Brook University.</p>
+            <p className="hero-contact">Email : 
+              <a href="mailto:minseohappy07@gmail.com">minseohappy07@gmail.com</a>
+            </p>
             <a className="pill" href="#work">Explore the work</a>
           </div>
           <div className="hero-media">

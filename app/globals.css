@@ -150,6 +150,14 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
   font-size: clamp(1rem, 1.55vw, 1.14rem);
 }
 
+.hero-contact { margin-top: 1rem; }
+
+.hero-contact a {
+  color: var(--accent);
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+
 .hero-copy .pill { margin-top: 1.5rem; }
 
 .hero-media {
@@ -212,22 +220,22 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
 .project + .project { border-top: 1px solid var(--rule); }
 
 .project-image {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 10;
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  padding: clamp(.75rem, 1.8vw, 1.4rem);
   border: 1px solid var(--rule);
   border-radius: .45rem;
 }
 
 .mes-ng-image { background: linear-gradient(145deg, #163c44, #141b2c); }
+.windowwise-image { background: linear-gradient(145deg, #1c3554, #131e33); }
 .coturial-image { background: linear-gradient(145deg, #1b4037, #132829); }
 .sam-image { background: linear-gradient(145deg, #353051, #211d37); }
 .spikformer-image { background: linear-gradient(145deg, #493149, #2b2134); }
 
 .project-figure {
-  width: min(100%, 30rem);
+  width: min(100%, 34rem);
   margin: 0;
   justify-self: end;
 }
@@ -239,15 +247,15 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
 }
 
 .project-image img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 0;
   object-fit: contain;
-  transition: transform 240ms ease;
 }
 
 @media (hover: hover) {
-  .project-image:hover img { transform: translateY(-4px); }
+  .project-image:hover { border-color: var(--accent); }
 }
 
 .project-copy h3 {
@@ -387,7 +395,7 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
   .hero, .project { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(3.25rem, 13vw, 5rem); }
   .hero-media { justify-self: start; width: min(100%, 12.5rem); }
-  .project-figure { justify-self: start; width: min(100%, 25rem); }
+  .project-figure { justify-self: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -400,8 +408,7 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
   .project:is([data-reveal-state="pending"], [data-reveal-state="parked"]) .project-heading,
   .project:is([data-reveal-state="pending"], [data-reveal-state="parked"]) .project-figure,
   .project:is([data-reveal-state="pending"], [data-reveal-state="parked"]) .project-reveal-content { transform: none; }
-  .pill, .project-image img { transition: none; }
-  .project-image:hover img { transform: none; }
+  .pill { transition: none; }
 }
 .portfolio-intro {
   position: fixed;

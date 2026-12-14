@@ -25,6 +25,7 @@ export default function PortfolioIntro() {
     const startIntro = (art?: HTMLImageElement) => {
       if (disposed) return;
       animationFrame = requestAnimationFrame(() => {
+        // Play the intro once per browser-tab session.
         try {
           if (sessionStorage.getItem("portfolio-intro-seen")) return;
           sessionStorage.setItem("portfolio-intro-seen", "true");
@@ -41,6 +42,7 @@ export default function PortfolioIntro() {
           drawIntroFrame(context, elapsed, art);
           dialog.toggleAttribute("data-moonlit", elapsed >= introMoonlightClash && elapsed < introTitleReady);
           dialog.toggleAttribute("data-title-ready", elapsed >= introTitleReady);
+          // Use the same clock for the artwork and the progress bar.
           if (progressRef.current) progressRef.current.value = elapsed;
 
           if (elapsed < introEnd) {
