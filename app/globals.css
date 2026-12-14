@@ -7,6 +7,7 @@
   --accent: #78f4d8;
   --mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
   --gutter: clamp(1.25rem, 6vw, 6rem);
+  --header-height: 4.75rem;
   --display: "Segoe UI", system-ui, sans-serif;
   font-family: "Segoe UI", system-ui, sans-serif;
 }
@@ -65,14 +66,16 @@ a:focus-visible {
 }
 
 .header-inner, .footer-inner {
-  min-height: 4.75rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.header-inner { border-bottom: 1px solid var(--rule); }
+.header-inner {
+  min-height: var(--header-height);
+  border-bottom: 1px solid var(--rule);
+}
 
 .wordmark {
   font-size: 1.0625rem;
@@ -111,10 +114,11 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
 
 .hero {
   display: grid;
+  min-block-size: calc(100svh - var(--header-height));
   grid-template-columns: minmax(0, 1.23fr) minmax(0, .77fr);
   align-items: center;
   gap: clamp(1.5rem, 5vw, 5rem);
-  padding-block: clamp(3rem, 6vw, 6rem) clamp(3.25rem, 8vw, 7rem);
+  padding-block: clamp(2rem, 6vh, 5.5rem);
 }
 
 .eyebrow {
@@ -161,6 +165,7 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
 .hero-copy .pill { margin-top: 1.5rem; }
 
 .hero-media {
+  --media-inset: clamp(.65rem, 1.5vw, 1.15rem);
   display: grid;
   justify-items: center;
   justify-self: end;
@@ -170,7 +175,7 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
 
 .portrait {
   width: 100%;
-  padding: clamp(.65rem, 1.5vw, 1.15rem);
+  padding: var(--media-inset);
   background: linear-gradient(145deg, #123739, #171a31 62%, #292348);
   border: 1px solid #4e817f;
   border-radius: .45rem;
@@ -328,7 +333,8 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
 }
 
 .mobis-logo {
-  width: min(100%, 8.5rem);
+  width: 100%;
+  padding-inline: var(--media-inset);
   aspect-ratio: 2.35 / 1;
   overflow: hidden;
   background: #fff;
@@ -342,7 +348,10 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
   object-fit: cover;
   clip-path: inset(0 1.5% 0 0);
 }
-.footer-inner { font-size: .9375rem; }
+.footer-inner {
+  min-height: 4.75rem;
+  font-size: .9375rem;
+}
 
 .project-reveal {
   display: grid;
@@ -391,8 +400,9 @@ nav a:hover, .footer-inner a:hover { text-decoration-color: currentColor; }
 }
 
 @media (max-width: 47rem) {
-  .header-inner { min-height: 4rem; }
+  :root { --header-height: 4rem; }
   .hero, .project { grid-template-columns: 1fr; }
+  .hero { min-block-size: auto; }
   .hero h1 { font-size: clamp(3.25rem, 13vw, 5rem); }
   .hero-media { justify-self: start; width: min(100%, 12.5rem); }
   .project-figure { justify-self: start; }

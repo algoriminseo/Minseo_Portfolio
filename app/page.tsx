@@ -32,7 +32,7 @@ export default function Home() {
             <p className="hero-contact">Email : 
               <a href="mailto:minseohappy07@gmail.com">minseohappy07@gmail.com</a>
             </p>
-            <a className="pill" href="#work">Explore the work</a>
+            <a className="pill" href="#work">View selected work</a>
           </div>
           <div className="hero-media">
             <div className="portrait">
